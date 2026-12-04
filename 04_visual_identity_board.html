@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة الهوية البصرية — ريل الخوارزمي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --parchment: #F2E8D5;
+      --kraft: #DFCFAF;
+      --sepia: #8C6239;
+      --ink: #2B1E16;
+      --terracotta: #A84A2F;
+      --brass: #C5963E;
+      --slate-tech: #2D5F6B;
+      --pixel-mist: #528A99;
+      --sticker-white: #FAF5EB;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background-color: var(--parchment);
+      color: var(--ink);
+      background-image:
+        radial-gradient(rgba(140, 98, 57, 0.08) 1px, transparent 0),
+        radial-gradient(rgba(43, 30, 22, 0.05) 1px, transparent 0);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      line-height: 1.7;
+      padding: 36px 20px 64px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    header.hero {
+      background: var(--kraft);
+      border: 2px solid var(--sepia);
+      border-radius: 6px;
+      padding: 32px 36px;
+      position: relative;
+      box-shadow: 8px 10px 0 rgba(43, 30, 22, 0.14);
+      margin-bottom: 36px;
+    }
+
+    .tape {
+      position: absolute;
+      top: -14px;
+      left: 42px;
+      width: 120px;
+      height: 28px;
+      background: rgba(250, 245, 235, 0.72);
+      border: 1px dashed rgba(140, 98, 57, 0.45);
+      transform: rotate(-3deg);
+      box-shadow: 0 2px 5px rgba(43, 30, 22, 0.12);
+    }
+
+    .eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      color: var(--slate-tech);
+      text-transform: uppercase;
+      direction: ltr;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-family: 'Amiri', serif;
+      font-size: 42px;
+      margin: 0 0 8px;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 17px;
+      color: #4c3728;
+      max-width: 740px;
+    }
+
+    h2 {
+      font-family: 'Amiri', serif;
+      font-size: 28px;
+      margin: 40px 0 16px;
+      padding-bottom: 6px;
+      border-bottom: 2px dashed rgba(140, 98, 57, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    h2 span.en-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 13px;
+      color: var(--sepia);
+      direction: ltr;
+    }
+
+    /* Palette Grid */
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .swatch {
+      background: var(--sticker-white);
+      padding: 10px;
+      border-radius: 4px;
+      box-shadow: 4px 6px 14px rgba(43, 30, 22, 0.14);
+      border: 1px solid rgba(140, 98, 57, 0.25);
+      transition: transform 0.15s ease;
+    }
+
+    .swatch:hover {
+      transform: translateY(-3px) rotate(-0.5deg);
+    }
+
+    .swatch-color {
+      height: 105px;
+      border-radius: 3px;
+      position: relative;
+      border: 1px solid rgba(43, 30, 22, 0.12);
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 8px 10px;
+    }
+
+    .hex-badge {
+      font-family: 'Space Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      background: rgba(250, 245, 235, 0.9);
+      color: var(--ink);
+      padding: 2px 8px;
+      border-radius: 3px;
+      direction: ltr;
+    }
+
+    .swatch-info {
+      padding: 10px 4px 4px;
+    }
+
+    .swatch-name {
+      font-weight: 700;
+      font-size: 15px;
+      margin: 0 0 2px;
+    }
+
+    .swatch-role {
+      font-size: 13px;
+      color: #5e4736;
+      margin: 0;
+    }
+
+    /* Typography Showcase */
+    .type-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .type-card {
+      background: var(--sticker-white);
+      border: 1.5px solid rgba(140, 98, 57, 0.35);
+      padding: 22px 24px;
+      border-radius: 5px;
+      box-shadow: 5px 7px 0 rgba(43, 30, 22, 0.08);
+    }
+
+    .type-meta {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      color: var(--terracotta);
+      direction: ltr;
+      text-align: right;
+      margin-bottom: 10px;
+    }
+
+    .sample-amiri {
+      font-family: 'Amiri', serif;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.35;
+      margin: 6px 0 10px;
+    }
+
+    .sample-ibm {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.55;
+      margin: 6px 0 10px;
+    }
+
+    .sample-ruqaa {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 30px;
+      color: var(--sepia);
+      margin: 4px 0 8px;
+    }
+
+    .sample-mono {
+      font-family: 'Space Mono', monospace;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--slate-tech);
+      direction: ltr;
+      text-align: left;
+      background: #e9e0cd;
+      padding: 10px 14px;
+      border-radius: 4px;
+      border-left: 4px solid var(--slate-tech);
+      margin: 8px 0 10px;
+    }
+
+    /* 9:16 Safe Zone & Collage Preview */
+    .preview-layout {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .preview-layout { grid-template-columns: 1fr; }
+    }
+
+    .phone-frame {
+      width: 324px;
+      height: 576px; /* 1080x1920 scaled at 0.3 */
+      background: var(--parchment);
+      border: 6px solid var(--ink);
+      border-radius: 22px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 10px 14px 28px rgba(43, 30, 22, 0.25);
+      margin: 0 auto;
+    }
+
+    /* Scaled safe-zone guides (0.3x) */
+    .unsafe-top {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 66px; /* 220px * 0.3 */
+      background: rgba(168, 74, 47, 0.14);
+      border-bottom: 1.5px dashed var(--terracotta);
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--terracotta);
+      font-weight: 600;
+    }
+
+    .unsafe-bottom {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 126px; /* 420px * 0.3 */
+      background: rgba(168, 74, 47, 0.14);
+      border-top: 1.5px dashed var(--terracotta);
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--terracotta);
+      font-weight: 600;
+    }
+
+    .unsafe-right {
+      position: absolute;
+      top: 66px; bottom: 126px; right: 0;
+      width: 45px; /* 150px * 0.3 */
+      background: rgba(168, 74, 47, 0.1);
+      border-left: 1.5px dashed var(--terracotta);
+      writing-mode: vertical-rl;
+      font-size: 10px;
+      color: var(--terracotta);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .safe-canvas {
+      position: absolute;
+      top: 74px;
+      bottom: 132px;
+      left: 18px;
+      right: 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 6px;
+      text-align: center;
+    }
+
+    .sticker-box {
+      background: var(--kraft);
+      border: 5px solid var(--sticker-white);
+      box-shadow: 4px 6px 12px rgba(43, 30, 22, 0.25);
+      padding: 12px 16px;
+      transform: rotate(-2deg);
+      width: 92%;
+    }
+
+    .sticker-word-en {
+      font-family: 'Space Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--slate-tech);
+      direction: ltr;
+    }
+
+    .sticker-arrow {
+      font-size: 18px;
+      color: var(--terracotta);
+      margin: 2px 0;
+    }
+
+    .sticker-word-ar {
+      font-family: 'Amiri', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .stamp-circle {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      border: 2.5px double var(--terracotta);
+      color: var(--terracotta);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      transform: rotate(9deg);
+      background: rgba(250, 245, 235, 0.5);
+    }
+
+    .caption-strip {
+      background: var(--sticker-white);
+      color: var(--ink);
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 2px 4px 8px rgba(43, 30, 22, 0.2);
+      border-right: 4px solid var(--terracotta);
+      width: 96%;
+    }
+
+    .dark-scene-card {
+      background: #231A14;
+      color: var(--parchment);
+      border-radius: 6px;
+      padding: 22px 26px;
+      border: 2px solid var(--brass);
+      box-shadow: 6px 8px 0 rgba(43, 30, 22, 0.16);
+      margin-bottom: 18px;
+    }
+
+    .dark-scene-card h3 {
+      font-family: 'Amiri', serif;
+      font-size: 24px;
+      color: var(--brass);
+      margin: 0 0 8px;
+    }
+
+    .rule-list {
+      background: var(--sticker-white);
+      border: 1.5px solid rgba(140, 98, 57, 0.35);
+      border-radius: 6px;
+      padding: 20px 26px;
+      box-shadow: 5px 7px 0 rgba(43, 30, 22, 0.08);
+    }
+
+    .rule-list ul {
+      margin: 8px 0 0;
+      padding-right: 20px;
+    }
+
+    .rule-list li {
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+
+    code {
+      font-family: 'Space Mono', monospace;
+      background: #e7dcc6;
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-size: 13px;
+      direction: ltr;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="tape"></div>
+      <div class="eyebrow">VISUAL IDENTITY BOARD · 1080×1920 · VINTAGE PAPER COLLAGE</div>
+      <h1>الهوية البصرية — ريل محمد بن موسى الخوارزمي</h1>
+      <p class="subtitle">
+        مفهوم <strong>«المخطوطة تلتقي بالشاشة»</strong>: كولاج ورقي عتيق بألوان البيج والحبر البني مع إحساس الستوب موشن، ولمسة أزرق رمادي هادئة تميّز اللحظات الرقمية الحديثة دون كسر الطابع التاريخي.
+      </p>
+    </header>
+
+    <h2>
+      1. لوحة الألوان المعتمدة
+      <span class="en-tag">COLOR PALETTE</span>
+    </h2>
+    <div class="palette-grid">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#F2E8D5;"><span class="hex-badge">#F2E8D5</span></div>
+        <div class="swatch-info">
+          <p class="swatch-name">Parchment Cream — ورق بردي</p>
+          <p class="swatch-role">الخلفية الأساسية لمعظم المشاهد (65% مع البيج)</p>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch-color" style="background:#DFCFAF;"><span class="hex-badge">#DFCFAF</span></div>
+        <div class="swatch-info">
+          <p class="swatch-name">Aged Kraft Beige — بيج عتيق</p>
+          <p class="swatch-role">الخرائط، القصاصات، طبقات الورق الثانوية</p>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch-color" style="background:#8C6239;"><span class="hex-badge">#8C6239</span></div>
+        <div class="swatch-info">
+          <p class="swatch-name">Warm Sepia — بني سيبيا</p>
+          <p class="swatch-role">الرسومات الخطية، المسارات المنقّطة، الإطارات</p>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch-color" style="background:#2B1E16;"><span class="hex-badge">#2B1E16</span></div>
+        <div class="swatch-info">
+          <p class="swatch-name">Deep Espresso Ink — حبر داكن</p>
+          <p class="swatch-role">النصوص الأساسية، الظلال، وخلفية مشهد الفلك</p>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch-color" style="background:#A84A2F;"><span class="hex-badge">#A84A2F</span></div>
+        <div class="swatch-info">
+          <p class="swatch-name">Seal Terracotta — أحمر شمعي</p>
+          <p class="swatch-role">الكلمات المفتاحية، الأختام، دبابيس الخريطة</p>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch-color" style="background:#C5963E;"><span class="hex-badge">#C5963E</span></div>
+        <div class="swatch-info">
+          <p class="swatch-name">Astrolabe Brass — نحاسي ذهبي</p>
+          <p class="swatch-role">الإسطرلاب، النجوم، فوهة القمر، اللمسات الذهبية</p>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch-color" style="background:#2D5F6B;"><span class="hex-badge">#2D5F6B</span></div>
+        <div class="swatch-info">
+          <p class="swatch-name">Archival Slate Teal — أزرق رقمي</p>
+          <p class="swatch-role">فقط لكلمة Algorithm والموبايل والـ AI (10%)</p>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch-color" style="background:linear-gradient(135deg, #2D5F6B 0%, #528A99 55%, #7CB3C2 100%);"><span class="hex-badge">#528A99</span></div>
+        <div class="swatch-info">
+          <p class="swatch-name">Muted Digital Mist — توهّج البكسل</p>
+          <p class="swatch-role">توهّج مربعات البكسل الناعمة (Pixel Reveal / Glow)</p>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch-color" style="background:#FAF5EB;"><span class="hex-badge">#FAF5EB</span></div>
+        <div class="swatch-info">
+          <p class="swatch-name">Cutout Paper White — حافة ستيكر</p>
+          <p class="swatch-role">إطار القص الورقي (8–12px) وشريط الترجمة</p>
+        </div>
+      </div>
+    </div>
+
+    <h2>
+      2. نظام الخطوط وتوزيعها
+      <span class="en-tag">TYPOGRAPHY PAIRING</span>
+    </h2>
+    <div class="type-grid">
+      <div class="type-card">
+        <div class="type-meta">HERITAGE DISPLAY · AMIRI BOLD + AREF RUQAA</div>
+        <div class="sample-amiri">المختصر في حساب الجبر والمقابلة</div>
+        <div class="sample-ruqaa">بغداد — بيت الحكمة (~820 م)</div>
+        <p style="font-size:14px; margin:0; color:#5e4736;">
+          يُستخدم <strong>Amiri</strong> للعناوين التراثية وأسماء الكتب واسم الخوارزمي، و<strong>Aref Ruqaa</strong> كتعليقات قصيرة مكتوبة باليد على الخرائط فقط.
+        </p>
+      </div>
+
+      <div class="type-card">
+        <div class="type-meta">MODERN SUBTITLES &amp; UI · IBM PLEX SANS ARABIC</div>
+        <div class="sample-ibm">الخوارزمية بترتّبلك اللي بتشوفه… لكن إنت اللي بتختار تغذّيها بإيه.</div>
+        <p style="font-size:14px; margin:0; color:#5e4736;">
+          مقروئية مثالية على شاشات الموبايل للترجمة السفلية (<code>46–54px</code>) والنقاط التوضيحية. البديل: خط <strong>Cairo</strong>.
+        </p>
+      </div>
+
+      <div class="type-card">
+        <div class="type-meta">TECH &amp; CODE ACCENTS · SPACE MONO BOLD</div>
+        <div class="sample-mono">Algoritmi → Algorithm<br/>Al-Khwarizmi · 1973</div>
+        <p style="font-size:14px; margin:0; color:#5e4736;">
+          يعطي إحساس الآلة الكاتبة والبرمجة للمصطلحات اللاتينية والإنجليزية والسنوات، فيصنع تباينًا بصريًا مع المخطوطة.
+        </p>
+      </div>
+    </div>
+
+    <h2>
+      3. تخطيط الكادر الطولي 9:16 ومنطقة الأمان
+      <span class="en-tag">1080×1920 SAFE ZONE &amp; LOOKDEV</span>
+    </h2>
+    <div class="preview-layout">
+      <div class="phone-frame">
+        <div class="unsafe-top">منطقة غير آمنة (220px) — شريط المنصة</div>
+        <div class="unsafe-right">أزرار التفاعل (150px)</div>
+        <div class="safe-canvas">
+          <div class="stamp-circle">
+            <span>BAGHDAD</span>
+            <span>~820 CE</span>
+          </div>
+
+          <div class="sticker-box">
+            <div class="sticker-word-en">Algorithm</div>
+            <div class="sticker-arrow">↓</div>
+            <div class="sticker-word-ar">الخوارزمي</div>
+          </div>
+
+          <div class="caption-strip">
+            الإجابة مستخبية في كلمة واحدة…
+          </div>
+        </div>
+        <div class="unsafe-bottom">منطقة غير آمنة (420px) — الوصف واسم الحساب</div>
+      </div>
+
+      <div>
+        <div class="dark-scene-card">
+          <h3>تباين منتصف الفيديو: مشهد الفلك والقمر (1:46 – 2:26)</h3>
+          <p style="margin:0; font-size:15px; opacity:0.92;">
+            لكسر رتابة الخلفية الفاتحة بعد الدقيقة الأولى، يتحوّل الورق إلى سماء ليلية عتيقة بلون <code>#231A14</code> مع إسطرلاب نحاسي <code>#C5963E</code> وقمر محفور بدرجات <code>#F2E8D5</code>، ثم نعود للورق الفاتح في الخاتمة عند العودة للموبايل.
+          </p>
+        </div>
+
+        <div class="rule-list">
+          <strong>وصفة After Effects السريعة للحفاظ على الهوية:</strong>
+          <ul>
+            <li><strong>معدل الإطارات الهجين:</strong> اجعل الكاميرا والزوم على <code>24 fps</code>، وطبق <code>posterizeTime(12)</code> على عناصر الستيكر لإحساس الستوب موشن المريح.</li>
+            <li><strong>تأثير البكسل الخوارزمي (6 لحظات فقط):</strong> <code>Fractal Noise (Block)</code> كـ Luma Matte + نسخة علوية بـ <code>Tint #528A99</code> و<code>Fast Box Blur + Screen</code> للتوهّج الناعم، أو <code>Mosaic</code> لمدة 10 إطارات بنسبة <code>9:16</code> عند الانتقالات الرقمية.</li>
+            <li><strong>حافة الستيكر:</strong> قصّ مضلّع يدوي + Stroke بلون <code>#FAF5EB</code> (8–12px) + Drop Shadow بلون <code>#2B1E16</code> بشفافية 30%.</li>
+            <li><strong>خامة الورق العلوية:</strong> 3–4 صور ورق قديم في طبقة علوية بوضع <code>Multiply</code> وشفافية <code>20%</code> تتبدّل بـ <code>posterizeTime(6)</code> (توضع فوق طبقة البكسل أيضًا لدمجه في عالم الورق).</li>
+            <li><strong>حيوية الحبر:</strong> <code>Turbulent Displace</code> خفيف (Amount 2.5، Size 25) على النصوص والخطوط.</li>
+          </ul>
+        </div>
+
+        <div class="dark-scene-card" style="margin-top:18px; background: linear-gradient(135deg, #24454f 0%, #2D5F6B 60%, #1d353d 100%); border-color:#7CB3C2; position:relative; overflow:hidden;">
+          <div style="position:absolute; inset:0; display:grid; grid-template-columns:repeat(8,1fr); grid-template-rows:repeat(3,1fr); opacity:0.35; pointer-events:none;">
+            <div></div><div style="background:#7CB3C2; filter:blur(2px);"></div><div></div><div></div><div style="background:#528A99;"></div><div></div><div></div><div></div>
+            <div style="background:#528A99;"></div><div></div><div></div><div style="background:#7CB3C2; filter:blur(3px);"></div><div></div><div style="background:#528A99;"></div><div></div><div></div>
+            <div></div><div></div><div style="background:#7CB3C2; filter:blur(2px);"></div><div style="background:#7CB3C2;"></div><div></div><div></div><div style="background:#528A99;"></div><div></div>
+          </div>
+          <h3 style="color:#FAF5EB; position:relative;">معاينة تأثير البكسل المتوهج (Algorithm Pixel Style)</h3>
+          <p style="margin:0; font-size:14px; color:#F2E8D5; position:relative;">
+            مربعات بكسل متوهجة بهدوء بدرجات <code>#2D5F6B</code> و<code>#528A99</code> (بدل الأزرق النيون الصارخ) لظهور <code>Algorithm</code> وأيقونات البرمجة والـ AI + مؤشر يد بكسل مقصوص كورق ستيكر.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
